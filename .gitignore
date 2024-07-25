@@ -1,5 +1,3 @@
-HELP.md
-target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
@@ -20,6 +18,8 @@ target/
 *.iml
 *.ipr
 mvnw*
+HELP.md
+target/
 
 ### NetBeans ###
 /nbproject/private/

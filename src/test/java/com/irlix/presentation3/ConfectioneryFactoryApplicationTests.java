@@ -1,10 +1,10 @@
-package com.irlix.ConfectioneryFactory;
+package com.irlix.presentation3;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class Presentation3ApplicationTests {
+class ConfectioneryFactoryApplicationTests {
 
 	@Test
 	void contextLoads() {

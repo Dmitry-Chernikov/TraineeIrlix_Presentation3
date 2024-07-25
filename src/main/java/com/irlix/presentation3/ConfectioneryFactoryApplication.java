@@ -1,13 +1,13 @@
-package com.irlix.ConfectioneryFactory;
+package com.irlix.presentation3;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class Presentation3Application {
+public class ConfectioneryFactoryApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(Presentation3Application.class, args);
+		SpringApplication.run(ConfectioneryFactoryApplication.class, args);
 	}
 
 }
