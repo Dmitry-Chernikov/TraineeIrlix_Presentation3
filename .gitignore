@@ -15,10 +15,11 @@ target/
 
 ### IntelliJ IDEA ###
 .idea
+.mvn
 *.iws
 *.iml
 *.ipr
-temlate
+mvnw*
 
 ### NetBeans ###
 /nbproject/private/
@@ -32,3 +33,5 @@ build/
 
 ### VS Code ###
 .vscode/
+/.mvn/
+!/src/

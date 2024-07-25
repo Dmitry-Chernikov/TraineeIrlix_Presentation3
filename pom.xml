@@ -11,7 +11,7 @@
 	<groupId>com.irlix</groupId>
 	<artifactId>ConfectioneryFactory</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>presentaion3</name>
+	<name>presentation3</name>
 	<description>Catalog of orders of confectionery factory.</description>
 	<url/>
 	<licenses>
