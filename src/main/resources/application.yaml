@@ -3,20 +3,29 @@ spring:
     name: @project.artifactId@
   main:
     lazy-initialization: false
-  jpa:
-    generate-ddl: true
-    show-sql: true
-    hibernate:
-      ddl-auto: validate
+
   datasource:
-    driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5432/factory
     username: admin
     password: admin
+    driver-class-name: org.postgresql.Driver
+
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    generate-ddl: true
+    show_sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        show_sql: true
+        format_sql: true
+    mapping-resources: classpath:config-mapping.yaml
+
 
   sql:
     init:
       mode: always
       platform: postgres
       data-locations: classpath:data.sql
-
