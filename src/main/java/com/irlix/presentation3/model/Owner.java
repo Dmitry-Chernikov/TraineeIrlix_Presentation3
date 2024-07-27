@@ -1,6 +1,9 @@
 package com.irlix.presentation3.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 /**
@@ -25,12 +28,16 @@ public class Owner {
      * Имя владельца
      */
     @Column(name = "name", length = 50)
+    @NotEmpty(message = "В ведите имя")
+    @Size(min=2, max=50, message = "Длина имени от 2 до 50 символов")
     private String name;
 
     /**
      * Фамилия владельца
      */
     @Column(name = "last_name", length = 50)
+    @NotEmpty(message = "В ведите фамилию")
+    @Size(min=2, max=50, message = "Длина имени от 2 до 50 символов")
     private  String lastName;
 
     /**
@@ -43,6 +50,8 @@ public class Owner {
      * Электронный адрес почтового ящика
      */
     @Column(name = "mail", length = 50)
+    @NotEmpty(message = "В ведите Email")
+    @Email(message = "Email не прваельный")
     private String mail;
 
     /**

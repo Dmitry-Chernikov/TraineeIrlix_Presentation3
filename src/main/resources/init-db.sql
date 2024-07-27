@@ -29,12 +29,12 @@ CREATE DATABASE factory
 -- object: public.owner | type: TABLE --
 -- DROP TABLE IF EXISTS public.owner;
 CREATE TABLE public.owner (
-	"ID" bigint NOT NULL,
+	"id" bigint NOT NULL,
 	name varchar(50),
 	last_name varchar(50),
 	phone_number varchar(50),
 	mail varchar(50),
-	CONSTRAINT owner_pk PRIMARY KEY ("ID")
+	CONSTRAINT owner_pk PRIMARY KEY ("id")
 )
 TABLESPACE pg_default;
 -- ddl-end --
@@ -46,11 +46,11 @@ ALTER TABLE public.owner OWNER TO admin;
 -- object: public.Supplier | type: TABLE --
 -- DROP TABLE IF EXISTS public.Supplier;
 CREATE TABLE public.supplier (
-	"ID" bigint NOT NULL,
+	"id" bigint NOT NULL,
 	name_organization varchar(50),
 	address varchar(100),
-	"ID_owner" bigint,
-	CONSTRAINT supplier_pk PRIMARY KEY ("ID")
+	"id_owner" bigint,
+	CONSTRAINT supplier_pk PRIMARY KEY ("id")
 )
 TABLESPACE pg_default;
 -- ddl-end --
@@ -62,13 +62,13 @@ ALTER TABLE public.supplier OWNER TO admin;
 -- object: public.confectionery | type: TABLE --
 -- DROP TABLE IF EXISTS public.confectionery;
 CREATE TABLE public.confectionery (
-	"ID" bigint NOT NULL,
+	"id" bigint NOT NULL,
 	name varchar(50),
 	price float,
 	calories float,
 	ingredients varchar(100),
-	"ID_supplier" bigint,
-	CONSTRAINT confectionery_pk PRIMARY KEY ("ID")
+	"di_supplier" bigint,
+	CONSTRAINT confectionery_pk PRIMARY KEY ("id")
 )
 TABLESPACE pg_default;
 -- ddl-end --
@@ -82,16 +82,16 @@ ALTER TABLE public.confectionery OWNER TO admin;
 -- object: public.type_confectionery | type: TABLE --
 -- DROP TABLE IF EXISTS public.type_confectionery;
 CREATE TABLE public.type_confectionery (
-	"ID" bigint NOT NULL,
+	"id" bigint NOT NULL,
 	name varchar(50),
 	description varchar(100),
-	CONSTRAINT type_confectionery_pk PRIMARY KEY ("ID")
+	CONSTRAINT type_confectionery_pk PRIMARY KEY ("id")
 )
 TABLESPACE pg_default;
 -- ddl-end --
 COMMENT ON TABLE public.type_confectionery IS E'Вид кондитерских изделий\nсахарные \nмучные';
 -- ddl-end --
-COMMENT ON COLUMN public.type_confectionery."ID" IS E'ID типа издели, первичный ключ';
+COMMENT ON COLUMN public.type_confectionery."id" IS E'id типа издели, первичный ключ';
 -- ddl-end --
 COMMENT ON COLUMN public.type_confectionery.name IS E'Имя типа кондитерского изделия';
 -- ddl-end --
@@ -103,44 +103,44 @@ ALTER TABLE public.type_confectionery OWNER TO admin;
 -- object: public.many_type_confectionery_has_many_confectionery | type: TABLE --
 -- DROP TABLE IF EXISTS public.many_type_confectionery_has_many_confectionery;
 CREATE TABLE public.many_type_confectionery_has_many_confectionery (
-	"ID_type_confectionery" bigint NOT NULL,
-	"ID_confectionery" bigint NOT NULL,
-	CONSTRAINT many_type_confectionery_has_many_confectionery_pk PRIMARY KEY ("ID_type_confectionery","ID_confectionery")
+	"id_type_confectionery" bigint NOT NULL,
+	"id_confectionery" bigint NOT NULL,
+	CONSTRAINT many_type_confectionery_has_many_confectionery_pk PRIMARY KEY ("id_type_confectionery","id_confectionery")
 )
 TABLESPACE pg_default;
 -- ddl-end --
 
 -- object: type_confectionery_fk | type: CONSTRAINT --
 -- ALTER TABLE public.many_type_confectionery_has_many_confectionery DROP CONSTRAINT IF EXISTS type_confectionery_fk CASCADE;
-ALTER TABLE public.many_type_confectionery_has_many_confectionery ADD CONSTRAINT type_confectionery_fk FOREIGN KEY ("ID_type_confectionery")
-REFERENCES public.type_confectionery ("ID") MATCH FULL
+ALTER TABLE public.many_type_confectionery_has_many_confectionery ADD CONSTRAINT type_confectionery_fk FOREIGN KEY ("id_type_confectionery")
+REFERENCES public.type_confectionery ("id") MATCH FULL
 ON DELETE RESTRICT ON UPDATE CASCADE;
 -- ddl-end --
 
 -- object: confectionery_fk | type: CONSTRAINT --
 -- ALTER TABLE public.many_type_confectionery_has_many_confectionery DROP CONSTRAINT IF EXISTS confectionery_fk CASCADE;
-ALTER TABLE public.many_type_confectionery_has_many_confectionery ADD CONSTRAINT confectionery_fk FOREIGN KEY ("ID_confectionery")
-REFERENCES public.confectionery ("ID") MATCH FULL
+ALTER TABLE public.many_type_confectionery_has_many_confectionery ADD CONSTRAINT confectionery_fk FOREIGN KEY ("id_confectionery")
+REFERENCES public.confectionery ("id") MATCH FULL
 ON DELETE RESTRICT ON UPDATE CASCADE;
 -- ddl-end --
 
 -- object: supplier_fk | type: CONSTRAINT --
 -- ALTER TABLE public.confectionery DROP CONSTRAINT IF EXISTS supplier_fk CASCADE;
-ALTER TABLE public.confectionery ADD CONSTRAINT supplier_fk FOREIGN KEY ("ID_supplier")
-REFERENCES public.supplier ("ID") MATCH FULL
+ALTER TABLE public.confectionery ADD CONSTRAINT supplier_fk FOREIGN KEY ("id_supplier")
+REFERENCES public.supplier ("id") MATCH FULL
 ON DELETE SET NULL ON UPDATE CASCADE;
 -- ddl-end --
 
 -- object: owner_fk | type: CONSTRAINT --
 -- ALTER TABLE public.Supplier DROP CONSTRAINT IF EXISTS owner_fk CASCADE;
-ALTER TABLE public.supplier ADD CONSTRAINT owner_fk FOREIGN KEY ("ID_owner")
-REFERENCES public.owner ("ID") MATCH FULL
+ALTER TABLE public.supplier ADD CONSTRAINT owner_fk FOREIGN KEY ("id_owner")
+REFERENCES public.owner ("id") MATCH FULL
 ON DELETE SET NULL ON UPDATE CASCADE;
 -- ddl-end --
 
 -- object: supplier_uq | type: CONSTRAINT --
 -- ALTER TABLE public.Supplier DROP CONSTRAINT IF EXISTS supplier_uq CASCADE;
-ALTER TABLE public.supplier ADD CONSTRAINT supplier_uq UNIQUE ("ID_owner");
+ALTER TABLE public.supplier ADD CONSTRAINT supplier_uq UNIQUE ("id_owner");
 -- ddl-end --
 
 

@@ -3,7 +3,6 @@ package com.irlix.presentation3.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import lombok.NonNull;
 
 import java.util.List;
 

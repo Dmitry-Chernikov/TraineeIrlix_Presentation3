@@ -1,6 +1,8 @@
 package com.irlix.presentation3.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 import java.util.List;
@@ -27,12 +29,15 @@ public class TypeConfectionery {
      * Наименование типа кондитерского изделия
      */
     @Column (name = "name", length = 50)
+    @NotEmpty(message = "В ведите имя типа изделия")
+    @Size(min=2, max=50, message = "Длина имени от 2 до 50 символов")
     private String name;
 
     /**
      * Описание кондитерского изделия
      */
     @Column (name = "description", length = 100)
+    @Size(min=2, max=50, message = "Длина описания от 2 до 50 символов")
     private String description;
 
     /**

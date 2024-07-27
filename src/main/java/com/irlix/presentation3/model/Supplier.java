@@ -1,6 +1,8 @@
 package com.irlix.presentation3.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 import java.util.List;
@@ -27,12 +29,16 @@ public class Supplier {
      * Наименование организации поставщика
      */
     @Column(name = "name_organization", length = 50)
+    @NotEmpty(message = "В ведите название организации")
+    @Size(min=2, max=50, message = "Длина названия от 2 до 50 символов")
     private String nameOrganization;
 
     /**
      * Адрес организации поставщика
      */
     @Column(name = "address", length = 100)
+    @NotEmpty(message = "В ведите адрес организации")
+    @Size(min=2, max=100, message = "Длина адреса от 2 до 50 символов")
     private String address;
 
 
