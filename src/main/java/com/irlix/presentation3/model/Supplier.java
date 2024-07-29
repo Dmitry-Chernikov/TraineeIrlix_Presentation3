@@ -3,7 +3,8 @@ package com.irlix.presentation3.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.List;
 
@@ -17,7 +18,10 @@ import java.util.List;
  */
 
 @Entity
-@Data
+//@Data
+//@Builder
+@Getter
+@Setter
 @Table(name = "supplier")
 public class Supplier {
     @Id

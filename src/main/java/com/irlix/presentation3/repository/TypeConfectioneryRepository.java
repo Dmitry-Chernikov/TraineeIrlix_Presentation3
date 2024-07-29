@@ -1,6 +1,6 @@
 package com.irlix.presentation3.repository;
 
-import com.irlix.presentation3.mappers.TypeConfectionery;
+import com.irlix.presentation3.model.TypeConfectionery;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

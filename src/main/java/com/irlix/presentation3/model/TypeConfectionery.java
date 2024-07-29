@@ -3,7 +3,8 @@ package com.irlix.presentation3.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.List;
 
@@ -13,12 +14,15 @@ import java.util.List;
  * @author : Dmitry Chernikov
  * @date : 26.07.2024
  * @project : ConfectioneryFactory
- * Класс TypeConfectionery тип кондитерского изделия
+ * Класс TypeConfectioneryMapper тип кондитерского изделия
  */
-
+//@NoArgsConstructor
 @Entity
+//@Data
+//@Builder
+@Getter
+@Setter
 @Table(name = "type_confectionery")
-@Data
 public class TypeConfectionery {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

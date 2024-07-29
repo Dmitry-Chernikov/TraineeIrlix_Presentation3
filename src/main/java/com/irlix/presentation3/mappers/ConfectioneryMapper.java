@@ -15,7 +15,7 @@ import org.mapstruct.Mapping;
  */
 @Mapper(componentModel = "spring")
 public interface ConfectioneryMapper {
-    //typeConfectionery.stream().map(TypeConfectionery::getName).collect(Collectors.toList());
+    //typeConfectionery.stream().map(TypeConfectioneryMapper::getName).collect(Collectors.toList());
     @Mapping(source = "supplier.nameOrganization", target = "nameOrganization")
     @Mapping(source = "typeConfectionery.name", target = "nameTypeConfectionery")
 

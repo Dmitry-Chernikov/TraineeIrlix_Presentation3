@@ -5,30 +5,39 @@
 -- Model Author: ---
 -- object: admin | type: ROLE --
 -- DROP ROLE IF EXISTS admin;
-CREATE ROLE admin WITH 
-	SUPERUSER
-	UNENCRYPTED PASSWORD 'admin'
-	ADMIN postgres;
+CREATE ROLE IF NOT EXISTS WITH LOGIN SUPERUSER INHERIT CREATEDB CREATEROLE REPLICATION BYPASSRLS PASSWORD 'admin';
+--CREATE ROLE admin WITH
+--    LOGIN
+--    SUPERUSER
+--    INHERIT
+--    CREATEDB
+--    CREATEROLE
+--    REPLICATION
+--    BYPASSRLS
+--	ENCRYPTED PASSWORD 'SCRAM-SHA-256$4096:So9vok03ggpJp5keYQLG7g==$Eo0k+2TJHhP6Ejayb3Y6wARlYusme0SzRy21fRjINhQ=:ndvEo/iKVLW0+Tis1qHz5xzOOfk8R+xMrtjxOIjv8YY=';
 -- ddl-end --
 
-
--- Database creation must be performed outside a multi lined SQL file. 
+-- Database creation must be performed outside a multi lined SQL file.
 -- These commands were put in this file only as a convenience.
--- 
+--
 -- object: factory | type: DATABASE --
 -- DROP DATABASE IF EXISTS factory;
 CREATE DATABASE factory
-	ENCODING = 'UTF8'
-	LC_COLLATE = 'ru_RU'
-	LC_CTYPE = 'ru_RU'
-	CONNECTION LIMIT = 0
-	IS_TEMPLATE = true;
+    OWNER = admin
+    ENCODING = 'UTF8'
+    LC_COLLATE = 'ru_RU.utf8'
+    LC_CTYPE = 'ru_RU.utf8'
+    TABLESPACE = pg_default
+    CONNECTION LIMIT = -1
+    IS_TEMPLATE = False;
 -- ddl-end --
-
+COMMENT ON DATABASE factory
+    IS 'БД каталога кондитерских изделий';
+-- ddl-end --
 
 -- object: public.owner | type: TABLE --
 -- DROP TABLE IF EXISTS public.owner;
-CREATE TABLE public.owner (
+CREATE TABLE IF NOT EXISTS public.owner (
 	"id" bigint NOT NULL,
 	name varchar(50),
 	last_name varchar(50),
@@ -45,7 +54,7 @@ ALTER TABLE public.owner OWNER TO admin;
 
 -- object: public.Supplier | type: TABLE --
 -- DROP TABLE IF EXISTS public.Supplier;
-CREATE TABLE public.supplier (
+CREATE TABLE IF NOT EXISTS public.supplier (
 	"id" bigint NOT NULL,
 	name_organization varchar(50),
 	address varchar(100),
@@ -61,7 +70,7 @@ ALTER TABLE public.supplier OWNER TO admin;
 
 -- object: public.confectionery | type: TABLE --
 -- DROP TABLE IF EXISTS public.confectionery;
-CREATE TABLE public.confectionery (
+CREATE TABLE IF NOT EXISTS public.confectionery (
 	"id" bigint NOT NULL,
 	name varchar(50),
 	price float,
@@ -81,7 +90,7 @@ ALTER TABLE public.confectionery OWNER TO admin;
 
 -- object: public.type_confectionery | type: TABLE --
 -- DROP TABLE IF EXISTS public.type_confectionery;
-CREATE TABLE public.type_confectionery (
+CREATE TABLE IF NOT EXISTS public.type_confectionery (
 	"id" bigint NOT NULL,
 	name varchar(50),
 	description varchar(100),

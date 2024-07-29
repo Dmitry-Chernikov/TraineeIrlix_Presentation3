@@ -2,7 +2,8 @@ package com.irlix.presentation3.model;
 
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.List;
 
@@ -16,8 +17,11 @@ import java.util.List;
  */
 
 @Entity
+//@Data
+//@Builder
+@Getter
+@Setter
 @Table(name = "confectionery")
-@Data
 public class Confectionery {
 
     @Id
