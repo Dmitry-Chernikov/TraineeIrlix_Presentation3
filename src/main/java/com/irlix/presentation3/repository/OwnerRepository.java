@@ -1,7 +1,5 @@
 package com.irlix.presentation3.repository;
 
-import com.irlix.presentation3.model.Owner;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -13,5 +11,5 @@ import org.springframework.stereotype.Repository;
  * Интерфейс OwnerRepository
  */
 @Repository
-public interface OwnerRepository extends JpaRepository<Owner, Long> {
+public interface OwnerRepository /*extends JpaRepository<Owner, Long>*/ {
 }

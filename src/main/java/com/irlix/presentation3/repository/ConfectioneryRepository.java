@@ -1,7 +1,5 @@
 package com.irlix.presentation3.repository;
 
-import com.irlix.presentation3.model.Confectionery;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -13,5 +11,5 @@ import org.springframework.stereotype.Repository;
  * Интерфейс ConfectioneryRepository
  */
 @Repository
-public interface ConfectioneryRepository extends JpaRepository<Confectionery, Long> {
+public interface ConfectioneryRepository /*extends JpaRepository<Confectionery, Long>*/ {
 }

@@ -16,7 +16,7 @@ import java.util.List;
  * Класс ProductTypeDao
  */
 public class ProductTypeDao implements AutoCloseable {
-    private static SessionFactory sessionFactory;
+    private static final SessionFactory sessionFactory;
 
     static {
         sessionFactory = new Configuration().configure().addAnnotatedClass(TypeConfectionery.class).buildSessionFactory();

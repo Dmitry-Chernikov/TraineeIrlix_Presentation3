@@ -1,6 +1,14 @@
 package com.irlix.presentation3.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
@@ -55,7 +63,7 @@ public class Owner {
      */
     @Column(name = "mail", length = 50)
     @NotEmpty(message = "В ведите Email")
-    @Email(message = "Email не прваельный")
+    @Email(message = "Email не правильный")
     private String mail;
 
     /**

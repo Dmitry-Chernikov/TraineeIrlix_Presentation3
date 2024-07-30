@@ -1,61 +1,51 @@
--- object: public.owner | type: TABLE --
--- DROP TABLE IF EXISTS public.owner;
-CREATE TABLE IF NOT EXISTS public.owner (
-	id bigint NOT NULL,
-	name varchar(50),
-	last_name varchar(50),
-	phone_number varchar(50),
-	email varchar(50),
-	supplier_id bigint,
-	CONSTRAINT owner_pkey PRIMARY KEY (id)
-)
-TABLESPACE pg_default;
--- ddl-end --
-ALTER TABLE IF EXISTS public.owner OWNER TO admin;
--- ddl-end --
+-- MATCH FULL: Это означает, что все столбцы внешнего ключа должны быть равны соответствующим столбцам в родительском ключе для того, чтобы действие удаления или обновления было выполнено.
+-- ON DELETE SET NULL: Это означает, что при удалении записи в родительской таблице, значение внешнего ключа в дочерней таблице будет установлено в NULL.
+-- ON UPDATE CASCADE: Это означает, что при обновлении значения в родительской таблице, соответствующее значение в дочерней таблице будет также обновлено.
+
+CREATE TABLE IF NOT EXISTS owner (
+    id bigint PRIMARY KEY,
+    name varchar(50),
+    last_name varchar(50),
+    phone_number varchar(50),
+    email varchar(50)
+);
 
 
--- object: public.Supplier | type: TABLE --
--- DROP TABLE IF EXISTS public.Supplier;
-CREATE TABLE IF NOT EXISTS public.supplier (
-	id bigint NOT NULL,
-	name_organization varchar(50),
-	address varchar(100),
-	id_owner bigint,
-	CONSTRAINT supplier_pk PRIMARY KEY (id)
-)
-TABLESPACE pg_default;
--- ddl-end --
-ALTER TABLE IF EXISTS public.supplier OWNER TO admin;
--- ddl-end --
+CREATE TABLE IF NOT EXISTS supplier (
+    id bigint PRIMARY KEY,
+    name_organization varchar(100),
+    address varchar(100),
+    id_owner bigint UNIQUE
+);
 
 
--- object: public.confectionery | type: TABLE --
--- DROP TABLE IF EXISTS public.confectionery;
-CREATE TABLE IF NOT EXISTS public.confectionery (
-	id bigint NOT NULL,
-	name varchar(50),
-	price float,
-	calories float,
-	ingredients varchar(100),
-	id_supplier bigint,
-	CONSTRAINT confectionery_pk PRIMARY KEY (id)
-)
-TABLESPACE pg_default;
--- ddl-end --
-ALTER TABLE IF EXISTS public.confectionery OWNER TO admin;
--- ddl-end --
+CREATE TABLE IF NOT EXISTS confectionery (
+    id bigint PRIMARY KEY,
+    name varchar(50),
+    price float,
+    calories float,
+    ingredients varchar(100),
+    id_supplier bigint
+);
 
 
--- object: public.type_confectionery | type: TABLE --
--- DROP TABLE IF EXISTS public.type_confectionery;
-CREATE TABLE IF NOT EXISTS public.type_confectionery (
-	id bigint NOT NULL,
-	name varchar(50),
-	description varchar(100),
-	CONSTRAINT type_confectionery_pk PRIMARY KEY (id)
-)
-TABLESPACE pg_default;
--- ddl-end --
-ALTER TABLE IF EXISTS public.type_confectionery OWNER TO admin;
--- ddl-end --
+CREATE TABLE IF NOT EXISTS type_confectionery (
+    id bigint PRIMARY KEY,
+    name varchar(50),
+    description varchar(100)
+);
+
+
+CREATE TABLE IF NOT EXISTS many_type_confectionery_has_many_confectionery (
+    id bigint PRIMARY KEY,
+    id_type_confectionery bigint,
+    id_confectionery bigint
+);
+
+ALTER TABLE supplier ADD FOREIGN KEY (id_owner) REFERENCES owner (id) MATCH FULL ON DELETE SET NULL ON UPDATE CASCADE;
+
+ALTER TABLE confectionery ADD FOREIGN KEY (id_supplier) REFERENCES supplier (id) MATCH FULL ON DELETE SET NULL ON UPDATE CASCADE;
+
+ALTER TABLE many_type_confectionery_has_many_confectionery ADD FOREIGN KEY (id_type_confectionery) REFERENCES type_confectionery (id) MATCH FULL ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE many_type_confectionery_has_many_confectionery ADD FOREIGN KEY (id_confectionery) REFERENCES confectionery (id) MATCH FULL ON DELETE RESTRICT ON UPDATE CASCADE;
+

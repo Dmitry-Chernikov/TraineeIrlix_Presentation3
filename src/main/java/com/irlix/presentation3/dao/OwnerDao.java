@@ -16,13 +16,13 @@ import java.util.List;
  * Класс OwnerDao
  */
 public class OwnerDao implements AutoCloseable{
-    private static SessionFactory sessionFactory;
+    private static final SessionFactory sessionFactory;
 
     static {
         sessionFactory = new Configuration().configure().addAnnotatedClass(Owner.class).buildSessionFactory();
     }
 
-    public void addOwner (Owner owner){
+    public void addOwner (Owner owner) throws Exception{
         try (Session session = sessionFactory.openSession()) {
             session.beginTransaction();
             session.save(owner);
