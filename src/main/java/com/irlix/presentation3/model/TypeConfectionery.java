@@ -1,10 +1,14 @@
 package com.irlix.presentation3.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.util.List;
 
@@ -17,16 +21,16 @@ import java.util.List;
  * Класс TypeConfectioneryMapper тип кондитерского изделия
  */
 //@NoArgsConstructor
-@Entity
+@Entity(name = "type_confectionery")
 //@Data
 //@Builder
-@Getter
-@Setter
+//@Getter
+//@Setter
 @Table(name = "type_confectionery")
 public class TypeConfectionery {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ID", unique = true, nullable = false)
+    @Column(name = "id", unique = true, nullable = false)
     private long id;
 
     /**

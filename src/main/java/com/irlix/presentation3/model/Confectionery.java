@@ -1,9 +1,16 @@
 package com.irlix.presentation3.model;
 
 
-import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 import java.util.List;
 
@@ -16,17 +23,17 @@ import java.util.List;
  * Класс Confectionery кондитерское изделие
  */
 
-@Entity
+@Entity(name = "confectionery")
 //@Data
 //@Builder
-@Getter
-@Setter
+//@Getter
+//@Setter
 @Table(name = "confectionery")
 public class Confectionery {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ID", unique = true, nullable = false)
+    @Column(name = "id", unique = true, nullable = false)
     private long id;
 
     /**
@@ -64,8 +71,8 @@ public class Confectionery {
      * Связь с таблицей типов кондитерских изделий
      */
     @ManyToMany
-    @JoinTable(name = "confectionery-type_confectionery",
-            joinColumns = @JoinColumn(name = "confectionery_id"),
-            inverseJoinColumns = @JoinColumn(name = "type_confectionery_id"))
+    @JoinTable(name = "confectionery-many_type_confectionery_has_many_confectionery",
+            joinColumns = @JoinColumn(name = "id_confectionery"),
+            inverseJoinColumns = @JoinColumn(name = "id_type_confectionery"))
     private List<TypeConfectionery> typeConfectioneryList;
 }

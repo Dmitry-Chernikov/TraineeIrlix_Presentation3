@@ -1,14 +1,8 @@
 package com.irlix.presentation3.config;
 
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.io.ClassPathResource;
-import org.springframework.jdbc.datasource.DriverManagerDataSource;
-import org.springframework.jdbc.datasource.init.DataSourceInitializer;
-import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
-
-import javax.sql.DataSource;
+import org.springframework.context.annotation.PropertySource;
 
 /**
  * Create by dmitry on 27.07.2024
@@ -19,14 +13,17 @@ import javax.sql.DataSource;
  * Класс OwnerDao
  */
 @Configuration
-@EnableConfigurationProperties
-//@ConfigurationProperties
+@ComponentScan(basePackages = "com.irlix.presentation3")
+@PropertySource("classpath:application.yml")
+//@EnableConfigurationProperties
+//@EnableAutoConfiguration
 public class SpringConfig {
-    @Bean
+
+/*    @Bean
     public DataSourceInitializer dataSourceInitializer(DataSource dataSource) {
         ResourceDatabasePopulator databasePopulator = new ResourceDatabasePopulator();
-        databasePopulator.addScript(new ClassPathResource("schema.sql"));
-        databasePopulator.addScript(new ClassPathResource("data.sql"));
+        //databasePopulator.addScript(new ClassPathResource("schema.sql"));
+        //databasePopulator.addScript(new ClassPathResource("data.sql"));
 
         DataSourceInitializer initializer = new DataSourceInitializer();
         initializer.setDataSource(dataSource);
@@ -37,11 +34,11 @@ public class SpringConfig {
 
     @Bean
     public DataSource dataSource() {
-        DriverManagerDataSource dataSource = new DriverManagerDataSource();
-        dataSource.setDriverClassName("org.postgresql.Driver");
-        dataSource.setUrl("jdbc:postgresql://localhost:5432/factory");
-        dataSource.setUsername("admin");
-        dataSource.setPassword("admin");
-        return dataSource;
-    }
+        return DataSourceBuilder.create()
+                .driverClassName("org.postgresql.Driver")
+                .url("jdbc:postgresql://localhost:5432/factory")
+                .username("admin")
+                .password("admin")
+                .build();
+    }*/
 }

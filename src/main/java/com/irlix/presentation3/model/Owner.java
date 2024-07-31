@@ -1,19 +1,17 @@
 package com.irlix.presentation3.model;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
-import lombok.Getter;
-import lombok.Setter;
 
 /**
  * Create by dmitry on 26.07.2024
@@ -24,16 +22,16 @@ import lombok.Setter;
  * Класс Owner поставщик кондитерского изделия
  */
 
-@Entity
+@Entity(name = "owner")
 //@Data
 //@Builder
-@Getter
-@Setter
+//@Getter
+//@Setter
 @Table(name = "owner")
 public class Owner {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ID", unique = true, nullable = false)
+    @Column(name = "id", unique = true, nullable = false)
     private long id;
 
     /**
@@ -61,15 +59,11 @@ public class Owner {
     /**
      * Электронный адрес почтового ящика
      */
-    @Column(name = "mail", length = 50)
+    @Column(name = "email", length = 50)
     @NotEmpty(message = "В ведите Email")
     @Email(message = "Email не правильный")
-    private String mail;
+    private String email;
 
-    /**
-     * Связь с таблицей поставщик кондитерского изделия
-     */
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "supplier_id")
+    @OneToOne(mappedBy = "owner", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private Supplier supplier;
 }

@@ -3,41 +3,41 @@
 -- ON UPDATE CASCADE: Это означает, что при обновлении значения в родительской таблице, соответствующее значение в дочерней таблице будет также обновлено.
 
 CREATE TABLE IF NOT EXISTS owner (
-    id bigint PRIMARY KEY,
-    name varchar(50),
-    last_name varchar(50),
-    phone_number varchar(50),
-    email varchar(50)
+    id bigint PRIMARY KEY not null ,
+    name varchar,
+    last_name varchar,
+    phone_number varchar,
+    email varchar
 );
 
 
 CREATE TABLE IF NOT EXISTS supplier (
-    id bigint PRIMARY KEY,
-    name_organization varchar(100),
-    address varchar(100),
-    id_owner bigint UNIQUE
+    id bigint primary key not null,
+    name_organization varchar,
+    address varchar,
+    id_owner bigint unique
 );
 
 
 CREATE TABLE IF NOT EXISTS confectionery (
-    id bigint PRIMARY KEY,
-    name varchar(50),
+    id bigint primary key not null,
+    name varchar,
     price float,
     calories float,
-    ingredients varchar(100),
+    ingredients varchar,
     id_supplier bigint
 );
 
 
 CREATE TABLE IF NOT EXISTS type_confectionery (
-    id bigint PRIMARY KEY,
-    name varchar(50),
-    description varchar(100)
+    id bigint primary key not null,
+    name varchar,
+    description varchar
 );
 
 
 CREATE TABLE IF NOT EXISTS many_type_confectionery_has_many_confectionery (
-    id bigint PRIMARY KEY,
+    id bigint primary key not null,
     id_type_confectionery bigint,
     id_confectionery bigint
 );

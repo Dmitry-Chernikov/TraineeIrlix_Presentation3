@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tander.hibernate.model.OuterTable" table="MAIN_TABLE" >
+        <id name="id" column="ID" type="long"></id>
+        <property name="name" column="MAIN_NAME" type="string" />
+    </class>
+</hibernate-mapping>

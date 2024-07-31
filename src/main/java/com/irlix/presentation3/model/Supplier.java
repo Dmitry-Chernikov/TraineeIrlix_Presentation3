@@ -3,7 +3,6 @@ package com.irlix.presentation3.model;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -12,8 +11,6 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.util.List;
 
@@ -26,16 +23,16 @@ import java.util.List;
  * Класс Supplier владелец компании поставщика
  */
 
-@Entity
+@Entity(name = "supplier")
 //@Data
 //@Builder
-@Getter
-@Setter
+//@Getter
+//@Setter
 @Table(name = "supplier")
 public class Supplier {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ID", unique = true, nullable = false)
+    @Column(name = "id", unique = true, nullable = false)
     private long id;
 
     /**
@@ -58,7 +55,7 @@ public class Supplier {
     /**
      * Связь с таблицей владельцев
      */
-    @OneToOne(mappedBy = "supplier", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToOne
     private Owner owner;
 
     /**
