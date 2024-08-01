@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: @project.artifactId@
+  main:
+    lazy-initialization: false
+
+  sql:
+    init:
+      #continue-on-error: false # При ошибке выполнения запроса Hibernate переходить к следующему запросу.
+      mode: always # Всегда инициализировать схему при старте приложения.
+      platform: postgresql
+      schema-locations: classpath:/schema.sql # Схемы на основе БД PostgreSQL
+      data-locations: classpath:/data.sql # Схемы на основе БД PostgreSQL
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/factory
+    username: admin
+    password: admin
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    defer-datasource-initialization: true # Автоматическая генерация схем Hibernate была сопряжена с созданием схем на основе сценариев и совокупностью данных.
+    #database: postgresql # Схема на основе БД PostgreSQL
+    #database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true # Вывод SQL запросов в консоль. По умолчанию false
+    #open-in-view: false # Открывать схему в браузере при открытии страницы. По умолчанию false.
+    #generate-ddl: true #
+    hibernate:
+      ddl-auto: none # Отключить автоматическое создание или обновление схемы
+    #mapping-resources: NameTable.hbm.xml
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: true
